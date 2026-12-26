@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AquaSCADA Pro</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" type="image/svg+xml" href="/static/images/logo.svg">
+</head>
+<body>
+
+<header>
+    <div class="brand">
+    <img src="/static/images/logo.svg" alt="AquaSCADA logo" class="brand-logo">
+    <span>PURP.CO</span>
+</div>
+    <h1>AquaSCADA Pro</h1>
+    <div id="connection">CONNECTING</div>
+</header>
+
+<div class="layout">
+    <aside>
+        <h3>CONTROL CENTER</h3>
+        <div class="nav active">Overview</div>
+        <div class="nav">Process Flow</div>
+        <div class="nav">Tanks</div>
+        <div class="nav">Pumps</div>
+        <div class="nav">Dosing</div>
+        <div class="nav">Trends</div>
+        <div class="nav">Alarms</div>
+        <div class="nav">Reports</div>
+        <div class="nav">Settings</div>
+    </aside>
+
+    <main>
+        <h2>Water Treatment Plant</h2>
+        <div id="metrics"></div>
+        <section class="panel">
+            <h3>Plant Process Flow</h3>
+            <div id="process"></div>
+        </section>
+        <div id="monitoring"></div>
+    </main>
+</div>
+
+<script src="/static/js/equipment.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/monitoring.js"></script>
+<script src="/static/js/trends.js"></script>
+<script src="/static/js/dosing.js"></script>
+<script src="/static/js/alarms.js"></script>
+<script src="/static/js/navigation.js"></script>
+<script src="/static/js/reports.js"></script>
+<script src="/static/js/controls.js"></script>
+</body>
+</html>

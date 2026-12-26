@@ -1,0 +1,393 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080910;
+    color: #e9e5f5;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 25px;
+    background: #100c1c;
+    border-bottom: 1px solid #9333ea;
+}
+
+.brand {
+    color: #c084fc;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+h1 {
+    margin: 0;
+    color: #c084fc;
+    font-size: 28px;
+}
+
+h2, h3 {
+    color: #d8b4fe;
+}
+
+.layout {
+    display: flex;
+    min-height: 90vh;
+}
+
+aside {
+    width: 180px;
+    flex-shrink: 0;
+    padding: 15px;
+    background: #100d19;
+    border-right: 1px solid #503278;
+}
+
+aside h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.nav {
+    padding: 15px;
+    margin: 8px 0;
+    color: #aaa0bd;
+    border-radius: 6px;
+}
+
+.active {
+    background: #402069;
+    color: white;
+    border-left: 3px solid #c084fc;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+}
+
+#metrics {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.card, .panel {
+    background: #11101d;
+    border: 1px solid #503278;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.card strong {
+    display: block;
+    margin-top: 12px;
+    color: #c084fc;
+    font-size: 25px;
+}
+
+.panel {
+    margin-top: 18px;
+    overflow-x: auto;
+}
+
+#process {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    min-width: 900px;
+    gap: 5px;
+}
+
+.stage {
+    text-align: center;
+    font-size: 12px;
+}
+
+.stage svg {
+    width: 100%;
+    height: 130px;
+}
+
+#monitoring {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.good {
+    color: #4ade80 !important;
+}
+
+.bad {
+    color: #f87171 !important;
+}
+
+small {
+    color: #aaa0bd;
+}
+
+@media (max-width: 900px) {
+    aside {
+        display: none;
+    }
+
+    #metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #monitoring {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+}
+/* Industrial equipment animations */
+
+#process {
+    gap: 0;
+}
+
+.stage svg {
+    overflow: visible;
+    filter: drop-shadow(0 3px 5px #0008);
+}
+
+.flow-line {
+    stroke-dasharray: 5 10;
+    animation: waterFlow 1s linear infinite;
+}
+
+@keyframes waterFlow {
+    to {
+        stroke-dashoffset: -30;
+    }
+}
+
+.rotor {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: motorSpin 2s linear infinite;
+}
+
+@keyframes motorSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.stage svg rect[id^="water"] {
+    transition: y 1s ease, height 1s ease;
+}
+
+.stage > small {
+    display: inline-block;
+    border: 1px solid #8050b8;
+    border-radius: 50%;
+    padding: 5px 9px;
+    color: #c084fc;
+    background: #211432;
+}
+
+.stage strong {
+    display: block;
+    background: #0b101b;
+    border: 1px solid #503278;
+    border-radius: 5px;
+    padding: 8px 3px;
+    margin: 5px;
+    color: #c4b5fd;
+}
+
+.panel {
+    box-shadow: 0 0 15px #9333ea0c;
+}
+.tank-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.tank-label strong {
+    color: #c4b5fd;
+}
+
+.level-track {
+    height: 10px;
+    background: #292039;
+    border-radius: 5px;
+    margin: 10px 0 20px;
+    overflow: hidden;
+}
+
+.level-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(
+        90deg, #6d28d9, #c084fc
+    );
+    border-radius: 5px;
+    transition: width 1s ease;
+}
+.dosing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.dosing-unit {
+    text-align: center;
+    background: #0b101b;
+    border: 1px solid #503278;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.dosing-unit h4 {
+    margin: 5px;
+    color: #d8b4fe;
+}
+
+.dosing-unit p {
+    margin: 6px;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .dosing-grid {
+        grid-template-columns: 1fr;
+    }
+}
+#alarm-summary {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.alarm-item {
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.alarm-item.warning {
+    background: #302510;
+    color: #fbbf24;
+    border-left: 4px solid #fbbf24;
+}
+
+.alarm-item.alarm {
+    background: #35151c;
+    color: #f87171;
+    border-left: 4px solid #ef4444;
+}
+
+.event-item {
+    padding: 9px;
+    border-bottom: 1px solid #302840;
+    color: #aaa0bd;
+    font-size: 12px;
+}
+.report-toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.report-toolbar button,
+.report-toolbar select {
+    background: #211432;
+    color: #d8b4fe;
+    border: 1px solid #8050b8;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.report-toolbar button:hover {
+    background: #402069;
+}
+
+.report-scroll {
+    max-height: 300px;
+    overflow: auto;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.report-table th,
+.report-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #302840;
+}
+
+.report-table th {
+    color: #c084fc;
+    background: #171122;
+    position: sticky;
+    top: 0;
+}
+
+.report-table tr:hover {
+    background: #211432;
+}
+
+#report-status {
+    color: #aaa0bd;
+    font-size: 12px;
+}
+.control-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+}
+
+#training-mode {
+    color: #c084fc;
+}
+
+#training-start {
+    color: #4ade80;
+}
+
+#training-stop {
+    color: #f87171;
+}
+
+#controls-panel button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+#training-log {
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+/* PURP.CO Branding */
+header .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.45));
+}
